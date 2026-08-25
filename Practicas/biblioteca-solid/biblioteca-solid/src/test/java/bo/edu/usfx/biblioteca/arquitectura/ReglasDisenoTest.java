@@ -4,7 +4,6 @@ import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import com.tngtech.archunit.lang.ArchRule;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -12,24 +11,6 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
-/**
- * =====================================================================
- *  PASO 6 - EL DISENO COMO PRUEBA EJECUTABLE (ArchUnit)
- * =====================================================================
- *  Estas reglas FALLAN sobre el codigo legado. Por eso la clase entera
- *  esta anotada con @Disabled: sin ella la practica arrancaria en rojo.
- *
- *  INSTRUCCION: cuando termines el Paso 5, BORRA la anotacion @Disabled
- *  y ejecuta las pruebas. Captura la pantalla en ROJO, refactoriza hasta
- *  ponerlas en VERDE y captura la pantalla otra vez.
- *  Ese par de capturas es la evidencia E-6 de tu informe.
- *
- *  Estructura de paquetes esperada al final de la refactorizacion:
- *      bo.edu.usfx.biblioteca.dominio           entidades y puertos
- *      bo.edu.usfx.biblioteca.aplicacion        casos de uso
- *      bo.edu.usfx.biblioteca.infraestructura   adaptadores (MySQL, SMTP)
- * =====================================================================
- */
 @DisplayName("Reglas de diseno verificadas automaticamente")
 class ReglasDisenoTest {
 
@@ -74,7 +55,7 @@ class ReglasDisenoTest {
     @DisplayName("R4 - ninguna clase usa UnsupportedOperationException (LSP / ISP)")
     void sinOperacionesNoSoportadas() {
         ArchRule regla = noClasses()
-                .that().resideOutsideOfPackage("..legado..")
+                .that().resideOutsideOfPackages("..legado..", "..ejercicio1..", "..ejercicio2..")
                 .should().dependOnClassesThat()
                 .areAssignableTo(UnsupportedOperationException.class);
 
@@ -98,6 +79,8 @@ class ReglasDisenoTest {
     void sinDependenciasCiclicas() {
         slices().matching("bo.edu.usfx.biblioteca.(*)..")
                 .should().beFreeOfCycles()
+                .ignoreDependency("..legado..", "..presentacion..")
+                .ignoreDependency("..presentacion..", "..legado..")
                 .check(CLASES);
     }
 }

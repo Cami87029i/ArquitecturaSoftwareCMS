@@ -84,8 +84,11 @@ public class GestorBiblioteca {
                 "Prestamo registrado",
                 "Estimado/a " + usuario.getNombre() + ", devuelva el ejemplar hasta el " + limite);
 
-        // --- comprobante impreso ---
-        return bo.edu.usfx.biblioteca.presentacion.ComprobantePrestamo.formatear(prestamo);
+        return "=== BIBLIOTECA USFX ===\n"
+             + "Usuario : " + usuario.getNombre() + " (" + usuario.getCodigo() + ")\n"
+             + "Titulo  : " + libro.getTitulo() + "\n"
+             + "Entrega : " + limite + "\n"
+             + "=======================";
     }
 
     // -----------------------------------------------------------------
