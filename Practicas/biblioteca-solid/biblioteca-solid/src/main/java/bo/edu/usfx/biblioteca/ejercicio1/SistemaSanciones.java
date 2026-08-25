@@ -6,7 +6,29 @@ import java.util.List;
 
 public class SistemaSanciones {
 
+    private final RepositorioSanciones repositorio;
+    private final CanalNotificacion notificador;
     private final List<String> bitacora = new ArrayList<>();
+
+    // Constructor por defecto para mantener compatibilidad hacia atras
+    public SistemaSanciones() {
+        this.repositorio = (cod, tipo, dias, monto, hasta) -> {
+            String sql = "INSERT INTO sancion (codigo, tipo, dias, monto, hasta) VALUES ('"
+                    + cod + "', '" + tipo + "', " + dias + ", " + monto + ", '" + hasta + "')";
+            System.out.println("[MySQL jdbc:mysql://10.0.0.7:3306/biblioteca] " + sql);
+            bitacora.add(sql);
+        };
+        this.notificador = (tel, dias, hasta) -> {
+            System.out.println("[SMS Twilio +591" + tel + "] Suspension de " + dias + " dias hasta el " + hasta);
+            bitacora.add("SMS:" + tel);
+        };
+    }
+
+    // Constructor inyectado para desacoplamiento y pruebas con dobles (DIP)
+    public SistemaSanciones(RepositorioSanciones repositorio, CanalNotificacion notificador) {
+        this.repositorio = repositorio;
+        this.notificador = notificador;
+    }
 
     public int calcularSuspension(String tipoInfraccion, int diasRetraso, double valorEjemplar) {
         TipoInfraccion infraccion = TipoInfraccion.desde(tipoInfraccion);
@@ -20,24 +42,14 @@ public class SistemaSanciones {
 
     public String aplicarSancion(String codigoUsuario, String telefono, String tipoInfraccion,
                                  int diasRetraso, double valorEjemplar, LocalDate hoy) {
-
         int suspension = calcularSuspension(tipoInfraccion, diasRetraso, valorEjemplar);
         double reposicion = calcularReposicion(tipoInfraccion, valorEjemplar);
         LocalDate habilitado = hoy.plusDays(suspension);
 
-        // --- persistencia: SQL a mano, conexion construida aqui mismo ---
-        String sql = "INSERT INTO sancion (codigo, tipo, dias, monto, hasta) VALUES ('"
-                + codigoUsuario + "', '" + tipoInfraccion + "', " + suspension + ", "
-                + reposicion + ", '" + habilitado + "')";
-        System.out.println("[MySQL jdbc:mysql://10.0.0.7:3306/biblioteca] " + sql);
-        bitacora.add(sql);
+        // Delegacion a los puertos de infraestructura
+        repositorio.guardar(codigoUsuario, tipoInfraccion, suspension, reposicion, habilitado);
+        notificador.notificar(telefono, suspension, habilitado);
 
-        // --- notificacion: proveedor concreto, cableado en la clase ---
-        System.out.println("[SMS Twilio +591" + telefono + "] Suspension de " + suspension
-                + " dias hasta el " + habilitado);
-        bitacora.add("SMS:" + telefono);
-
-        // --- presentacion delegada (SRP) ---
         return FormateadorActaSancion.formatear(codigoUsuario, tipoInfraccion, suspension, reposicion, habilitado);
     }
 
@@ -46,5 +58,7 @@ public class SistemaSanciones {
         return GeneradorSolvenciaHtml.generar(codigoUsuario, nombre, hoy);
     }
 
-    public List<String> getBitacora() { return bitacora; }
+    public List<String> getBitacora() { 
+        return bitacora; 
+    }
 }
