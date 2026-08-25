@@ -30,7 +30,6 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  *      bo.edu.usfx.biblioteca.infraestructura   adaptadores (MySQL, SMTP)
  * =====================================================================
  */
-@Disabled("PASO 6: borra esta anotacion cuando termines de refactorizar")
 @DisplayName("Reglas de diseno verificadas automaticamente")
 class ReglasDisenoTest {
 
