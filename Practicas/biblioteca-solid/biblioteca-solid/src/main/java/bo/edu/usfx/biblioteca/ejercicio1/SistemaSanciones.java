@@ -83,21 +83,14 @@ public class SistemaSanciones {
                 + " dias hasta el " + habilitado);
         bitacora.add("SMS:" + telefono);
 
-        // --- presentacion ---
-        return "ACTA DE SANCION\n"
-             + "Usuario     : " + codigoUsuario + "\n"
-             + "Infraccion  : " + tipoInfraccion + "\n"
-             + "Suspension  : " + suspension + " dias\n"
-             + "Reposicion  : Bs " + reposicion + "\n"
-             + "Habilitado  : " + habilitado;
+        /// --- presentacion delegada (SRP) ---
+        return FormateadorActaSancion.formatear(codigoUsuario, tipoInfraccion, suspension, reposicion, habilitado);
     }
 
     /** Certificado de solvencia en HTML: otro formato, otro actor. */
     public String emitirSolvencia(String codigoUsuario, String nombre, LocalDate hoy) {
         System.out.println("[MySQL] SELECT COUNT(*) FROM sancion WHERE codigo = '" + codigoUsuario + "'");
-        return "<html><body><h1>SOLVENCIA BIBLIOTECARIA</h1>"
-             + "<p>" + nombre + " (" + codigoUsuario + ") no registra sanciones pendientes.</p>"
-             + "<p>Sucre, " + hoy + "</p></body></html>";
+        return GeneradorSolvenciaHtml.generar(codigoUsuario, nombre, hoy);
     }
 
     public List<String> getBitacora() { return bitacora; }
