@@ -13,32 +13,32 @@ import java.util.Scanner;
 public class Menu {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        Zoologico zoo = new Zoologico("Zoo Municipal", "Av. Principal", "44445555");
+        Zoologico zoo = new Zoologico("Zoologico Municipal", "Av. Noel Kempff", "78907654");
         
         int opcion;
         do {
-            System.out.println("\n====== MENÚ ZOOLÓGICO ======");
-            System.out.println("1. Añadir mamífero");
-            System.out.println("2. Añadir ave");
-            System.out.println("3. Añadir pez");
-            System.out.println("4. Mostrar mamíferos");
+            System.out.println("\n MENÚ ZOOLÓGICO ");
+            System.out.println("1. Anadir mamifero");
+            System.out.println("2. Anadir ave");
+            System.out.println("3. Anadir pez");
+            System.out.println("4. Mostrar mamiferos");
             System.out.println("5. Mostrar aves");
             System.out.println("6. Mostrar peces");
-            System.out.println("7. Mostrar información del zoológico");
+            System.out.println("7. Mostrar informacion del zoologico");
             System.out.println("8. Salir");
-            System.out.print("Elija una opción: ");
+            System.out.print("Elija una opcion: ");
             opcion = scanner.nextInt();
             scanner.nextLine(); 
 
             switch (opcion) {
                 case 1:
-                    System.out.print("Ingrese tipo de mamífero (ej. leon): ");
+                    System.out.print("Ingrese tipo de mamifero (ej. leon): ");
                     String tipoM = scanner.nextLine();
                     System.out.print("Nombre del animal: ");
                     String nomM = scanner.nextLine();
                     System.out.print("Temperatura corporal: ");
                     double temp = scanner.nextDouble();
-                    System.out.print("Número de patas: ");
+                    System.out.print("Numero de patas: ");
                     int patas = scanner.nextInt();
                     scanner.nextLine();
                     System.out.print("Color: ");
@@ -64,7 +64,7 @@ public class Menu {
                     String nomA = scanner.nextLine();
                     System.out.print("Peso (kg): ");
                     double peso = scanner.nextDouble();
-                    System.out.print("Tamaño de alas (m): ");
+                    System.out.print("Tamano de alas (m): ");
                     double alas = scanner.nextDouble();
 
                     AnimalFactory fabA = new AveFactory();
@@ -125,7 +125,7 @@ public class Menu {
                     break;
 
                 default:
-                    System.out.println("Opción inválida.");
+                    System.out.println("Opcion invalida.");
             }
         } while (opcion != 8);
         
