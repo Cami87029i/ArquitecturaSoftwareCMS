@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-white tracking-tight">Electores</h1>
+            <p class="text-sm text-zinc-400 mt-1">Gestiona los grupos de electores del proceso electoral.</p>
+        </div>
+        <a href="{% url 'electores_create' %}" class="px-4 py-2 bg-white text-zinc-900 hover:bg-zinc-200 text-sm font-semibold rounded-lg shadow-sm transition-colors">
+            + Nuevo elector
+        </a>
+    </div>
+
+    <div class="rounded-xl border border-zinc-800 bg-[#18181b]/50 overflow-hidden shadow-2xl">
+        <table class="w-full text-left text-sm text-zinc-300">
+            <thead class="border-b border-zinc-800 text-sm font-semibold text-zinc-300">
+                <tr>
+                    <th class="py-5 px-6 w-16 text-zinc-400 font-normal">#</th>
+                    <th class="py-5 px-6">Tipo de Elector</th>
+                    <th class="py-5 px-6">Descripción</th>
+                    <th class="py-5 px-6 text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-800/60">
+                {% for elector in electores %}
+                <tr class="hover:bg-zinc-800/30 transition-colors">
+                    <td class="py-5 px-6 text-zinc-400">{{ elector.id }}</td>
+                    <td class="py-5 px-6 font-semibold text-white">{{ elector.nombre }}</td>
+                    <td class="py-5 px-6 text-zinc-400">{{ elector.descripcion|default:"—" }}</td>
+                    <td class="py-5 px-6 text-right space-x-3">
+                        <a href="{% url 'electores_edit' elector.id %}" class="text-zinc-400 hover:text-white">Editar</a>
+                        <form action="{% url 'electores_delete' elector.id %}" method="POST" class="inline" onsubmit="return confirm('¿Eliminar grupo de electores?')">
+                            {% csrf_token %}
+                            <button type="submit" class="text-red-500 hover:text-red-400">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="py-8 text-center text-zinc-500">No hay electores registrados.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

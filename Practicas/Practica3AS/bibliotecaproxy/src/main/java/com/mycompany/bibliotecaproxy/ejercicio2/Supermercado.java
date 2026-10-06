@@ -29,7 +29,7 @@ public class Supermercado {
         System.out.println("Documento: " + ventanueva.tipodoc + " - " + ventanueva.numdoc);
         System.out.println("----------------------------------------");
         
-        for (IDetalleVenta item : ventanueva.detalles) {
+        for (IProducto item : ventanueva.detalles) {
             System.out.println("- " + item.getDescripcion() + " | Cant: " + item.getCantidad() + " | Subtotal: $" + item.getPrecio());
         }
         

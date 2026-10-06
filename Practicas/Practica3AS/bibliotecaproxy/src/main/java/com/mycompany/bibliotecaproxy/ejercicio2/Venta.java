@@ -17,20 +17,20 @@ public class Venta {
     public Date fecha;
     public String tipodoc;
     public int numdoc;
-    public List<IDetalleVenta> detalles = new ArrayList<>();
+    public List<DetalleVenta> detalles = new ArrayList<>();
     public Venta(String nombre, String tipodoc, int numdoc){
         this.nombre=nombre;
         this.fecha= new Date();
         this.tipodoc=tipodoc;
         this.numdoc=numdoc;
     }
-    public void agregarDetalle(IDetalleVenta detalle){
-        detalles.add(detalle);
+    public void agregarDetalle(IProducto producto, int cantidad){
+        detalles.add(new DetalleVenta (producto, cantidad));
     }
     public double calcularTotal() {
         double total = 0;
-        for (IDetalleVenta detalle : detalles) {
-            total += detalle.getPrecio();
+        for (DetalleVenta detalle : detalles) {
+            total += detalle.getPrecioDetalle();
         }
         return total;
 }
