@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/orders?status=en_preparacion"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_admin}}
+order: 8000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/deliveries"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_repartidor}}
+order: 2000

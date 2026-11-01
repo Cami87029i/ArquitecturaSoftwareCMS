@@ -1,0 +1,14 @@
+$kind: http-request
+name: "Estado: en_camino"
+url: "{{base_url}}/api/v1/deliveries/{{delivery_id}}/status"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_repartidor}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "en_camino"
+    }
+order: 5000

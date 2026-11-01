@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@delivery.bo",
+      "password": "admin123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json();
+      if (j.token) pm.collectionVariables.set('token_admin', j.token);
+    language: text/javascript
+order: 1000

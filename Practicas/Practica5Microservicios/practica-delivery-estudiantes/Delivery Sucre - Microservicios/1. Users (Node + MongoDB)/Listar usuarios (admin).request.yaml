@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/users?role=repartidor"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_admin}}
+order: 7000

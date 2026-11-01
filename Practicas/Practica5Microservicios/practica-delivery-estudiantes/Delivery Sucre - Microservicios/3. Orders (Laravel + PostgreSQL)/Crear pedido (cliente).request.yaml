@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/orders"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_cliente}}
+body:
+  type: text
+  content: |-
+    {
+      "restaurant_id": 1,
+      "delivery_address": "Calle Bolivar 123, Sucre",
+      "notes": "Sin aji",
+      "items": [
+        {
+          "dish_id": 1,
+          "quantity": 2
+        },
+        {
+          "dish_id": 3,
+          "quantity": 1
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const j = pm.response.json();
+      if (j.id) pm.collectionVariables.set('order_id', j.id);
+    language: text/javascript
+order: 1000

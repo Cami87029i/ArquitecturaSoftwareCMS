@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: a44bee38-7ef9-4d2c-8f90-3b2929022221
+
+localResources:
+  collections:
+    - ../Delivery Sucre - Microservicios
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../Delivery Sucre - Microservicios: 451aff37-99d9-4877-8fe4-eb65291880cc

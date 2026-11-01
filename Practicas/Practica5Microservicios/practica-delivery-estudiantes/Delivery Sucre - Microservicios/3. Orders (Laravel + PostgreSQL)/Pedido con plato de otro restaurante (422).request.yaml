@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/orders"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_cliente}}
+body:
+  type: text
+  content: |-
+    {
+      "restaurant_id": 1,
+      "delivery_address": "Calle Bolivar 123",
+      "items": [
+        {
+          "dish_id": 4,
+          "quantity": 1
+        }
+      ]
+    }
+order: 2000

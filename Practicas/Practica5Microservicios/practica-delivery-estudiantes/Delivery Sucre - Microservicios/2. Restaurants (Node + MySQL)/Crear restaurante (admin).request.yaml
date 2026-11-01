@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/restaurants"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_admin}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "La Taquiña",
+      "address": "Av. del Maestro 400",
+      "phone": "4-6440000",
+      "category": "comida tipica"
+    }
+order: 5000

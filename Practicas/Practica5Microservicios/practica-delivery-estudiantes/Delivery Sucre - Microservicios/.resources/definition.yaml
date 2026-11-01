@@ -1,0 +1,10 @@
+$kind: collection
+description: "Flujo completo: login admin -> registrar cliente y repartidor -> ver restaurantes -> crear pedido -> confirmar -> asignar entrega -> cambiar estado -> verificar pedido."
+variables:
+  base_url: http://localhost
+  token_admin: ""
+  token_cliente: ""
+  token_repartidor: ""
+  repartidor_id: ""
+  order_id: ""
+  delivery_id: ""

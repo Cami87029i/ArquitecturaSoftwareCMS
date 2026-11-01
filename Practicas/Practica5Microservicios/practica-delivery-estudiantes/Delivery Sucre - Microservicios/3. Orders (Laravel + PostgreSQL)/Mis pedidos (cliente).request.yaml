@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/orders"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_cliente}}
+order: 3000

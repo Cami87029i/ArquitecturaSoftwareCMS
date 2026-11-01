@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/restaurants"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_cliente}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "X",
+      "address": "Y",
+      "category": "Z"
+    }
+order: 8000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/dishes/2"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_admin}}
+body:
+  type: text
+  content: |-
+    {
+      "price": 32.0
+    }
+order: 7000

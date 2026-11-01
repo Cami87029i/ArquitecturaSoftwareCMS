@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ana Flores",
+      "email": "ana@correo.bo",
+      "password": "ana123",
+      "phone": "71234567",
+      "address": "Calle Bolivar 123, Sucre"
+    }
+order: 2000

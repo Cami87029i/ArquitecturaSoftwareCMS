@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/restaurants/1/dishes"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token_cliente}}
+order: 2000
